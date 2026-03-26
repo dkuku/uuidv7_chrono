@@ -2,7 +2,7 @@ defmodule Uuidv7Chrono.MixProject do
   use Mix.Project
 
   @version "0.1.0"
-  @source_url "https://github.com/youruser/uuidv7_chrono"
+  @source_url "https://github.com/dkuku/uuidv7_chrono"
 
   def project do
     [
@@ -13,8 +13,9 @@ defmodule Uuidv7Chrono.MixProject do
       deps: deps(),
       name: "Uuidv7Chrono",
       description:
-        "Convert between dates/datetimes and UUIDv7 for time-based Ecto database queries. " <>
-          "Generate UUIDv7 boundary values to filter records by time using primary key comparisons.",
+        "Convert between dates/datetimes and UUIDv7 for time-based Ecto queries. " <>
+          "Generate UUIDv7 boundary values for filtering, database partitioning, " <>
+          "and partition pruning on UUIDv7 primary keys.",
       package: package(),
       source_url: @source_url,
       docs: [main: "Uuidv7Chrono", source_ref: "v#{@version}"]

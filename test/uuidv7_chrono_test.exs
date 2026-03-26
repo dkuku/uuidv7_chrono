@@ -57,6 +57,21 @@ defmodule Uuidv7ChronoTest do
     end
   end
 
+  describe "binary (raw 16-byte) UUIDs" do
+    test "to_datetime extracts from raw binary UUID" do
+      dt = ~U[2024-06-15 12:00:00.000Z]
+      string_uuid = Uuidv7Chrono.to_uuid(dt)
+      raw = uuid_string_to_raw(string_uuid)
+      assert Uuidv7Chrono.to_datetime(raw) == dt
+    end
+
+    test "to_date extracts from raw binary UUID" do
+      string_uuid = Uuidv7Chrono.to_uuid(~D[2024-06-15])
+      raw = uuid_string_to_raw(string_uuid)
+      assert Uuidv7Chrono.to_date(raw) == ~D[2024-06-15]
+    end
+  end
+
   describe "postgres-compatible aliases" do
     test "uuid_generate_v7 delegates to to_uuid" do
       dt = ~U[2024-06-15 12:00:00.000Z]
@@ -67,5 +82,11 @@ defmodule Uuidv7ChronoTest do
       uuid = Uuidv7Chrono.to_uuid(~U[2024-06-15 12:00:00.000Z])
       assert Uuidv7Chrono.uuid_v7_to_timestamptz(uuid) == Uuidv7Chrono.to_datetime(uuid)
     end
+  end
+
+  defp uuid_string_to_raw(uuid) do
+    uuid
+    |> String.replace("-", "")
+    |> Base.decode16!(case: :mixed)
   end
 end
